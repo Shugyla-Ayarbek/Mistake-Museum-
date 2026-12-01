@@ -1,0 +1,888 @@
+[
+  {
+    "id": "html-semantic-1",
+    "lecture": "Week 2: Architecture of Modern Frontend",
+    "topics": [
+      "semantic-html-accessibility"
+    ],
+    "keywords": [
+      "semantic",
+      "div soup",
+      "header",
+      "nav",
+      "main",
+      "section",
+      "footer",
+      "screen reader"
+    ],
+    "text": "Early HTML was written to link and share text documents (Tim Berners-Lee, CERN, 1989); its purpose is still to define the structural skeleton of a page. Modern HTML5 replaces generic <div> soup with semantic containers such as <header>, <nav>, <main>, <section> and <footer>. These elements describe their own meaning to browsers and screen readers."
+  },
+  {
+    "id": "html-metadata-1",
+    "lecture": "Week 2: Architecture of Modern Frontend",
+    "topics": [
+      "semantic-html-accessibility"
+    ],
+    "keywords": [
+      "doctype",
+      "lang",
+      "charset",
+      "viewport",
+      "alt",
+      "wcag",
+      "metadata",
+      "target blank",
+      "rel"
+    ],
+    "text": "A professional HTML page needs more than visible content. It starts with <!DOCTYPE html> and <html lang=\"en\">. In the <head> it declares the character encoding (meta charset), the viewport meta tag for responsive layout and a <title>. Images need a descriptive alt attribute, which is critical for WCAG compliance and screen readers. Links that open an external site in a new tab should also use a safe rel attribute."
+  },
+  {
+    "id": "html-decoupling-1",
+    "lecture": "Week 2: Architecture of Modern Frontend",
+    "topics": [
+      "semantic-html-accessibility",
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "decoupled",
+      "structure",
+      "presentation",
+      "logic",
+      "inline styles",
+      "separation"
+    ],
+    "text": "Early web pages mixed structure, styling and logic in one tangled document (inline styles, table layouts). Modern web standards separate three pillars: HTML for structure, CSS for presentation and JavaScript for behaviour. Keeping them apart makes code cleaner, reusable and easier to maintain."
+  },
+  {
+    "id": "html-frontend-1",
+    "lecture": "Week 1: Modern Web Architecture and AI",
+    "topics": [
+      "semantic-html-accessibility",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "frontend",
+      "backend",
+      "html",
+      "css",
+      "javascript",
+      "browser",
+      "server"
+    ],
+    "text": "The frontend runs in the user's browser and handles the interface, using HTML, CSS and JavaScript (frameworks: React, Angular, Vue.js). The backend runs on servers and handles data processing, storage, security and business logic (Python, PHP, Ruby, Java, Node.js). HTML is the structure and accessibility, CSS the presentation and layout, JavaScript the behaviour, DOM manipulation and data fetching."
+  },
+  {
+    "id": "html-clientserver-1",
+    "lecture": "Week 1: Modern Web Architecture and AI",
+    "topics": [
+      "fetch-async-json",
+      "semantic-html-accessibility"
+    ],
+    "keywords": [
+      "client",
+      "server",
+      "request",
+      "response",
+      "api",
+      "browser",
+      "web server"
+    ],
+    "text": "Data moves through the web using the client-server model. The client (the browser) sends a request. The API or network carries it to the server, which processes it, gets data from the database and prepares a response. The response is returned to the client. The lecture compares this to a customer, a waiter and a kitchen."
+  },
+  {
+    "id": "a11y-wcag-1",
+    "lecture": "Lecture 3: Inclusive Form Architecture",
+    "topics": [
+      "semantic-html-accessibility",
+      "forms-validation"
+    ],
+    "keywords": [
+      "wcag",
+      "perceivable",
+      "operable",
+      "understandable",
+      "robust",
+      "keyboard",
+      "accessibility"
+    ],
+    "text": "WCAG accessibility has four principles. Perceivable: users can identify information (colour contrast, text size, alt text). Operable: forms can be used fully with the keyboard (Tab, Space, Enter). Understandable: clear error states and a predictable focus order. Robust: content works reliably with many user agents, including assistive technologies."
+  },
+  {
+    "id": "a11y-alt-aria-1",
+    "lecture": "Lecture 3: Inclusive Form Architecture",
+    "topics": [
+      "semantic-html-accessibility"
+    ],
+    "keywords": [
+      "alt",
+      "aria",
+      "aria-describedby",
+      "aria-live",
+      "role",
+      "lighthouse",
+      "accessibility tree"
+    ],
+    "text": "Meaningful images and image buttons need alt text so that everyone understands them. ARIA (Accessible Rich Internet Applications) attributes add meaning where native HTML is not enough, for example aria-required, aria-describedby, role=\"alert\" and aria-live=\"polite\" for error messages. Accessibility can be audited with the Lighthouse score and the accessibility tree in DevTools, which report problems such as a missing label or a missing accessible name."
+  },
+  {
+    "id": "forms-structure-1",
+    "lecture": "Lecture 3: Inclusive Form Architecture",
+    "topics": [
+      "forms-validation",
+      "semantic-html-accessibility"
+    ],
+    "keywords": [
+      "form",
+      "fieldset",
+      "legend",
+      "label",
+      "input",
+      "select",
+      "textarea",
+      "button"
+    ],
+    "text": "A form groups related controls with <fieldset> and a <legend>. Common controls are input (text, email, number, radio, checkbox), select, textarea and button. Good structure helps both users and assistive technology."
+  },
+  {
+    "id": "forms-label-1",
+    "lecture": "Lecture 3: Inclusive Form Architecture",
+    "topics": [
+      "forms-validation",
+      "semantic-html-accessibility"
+    ],
+    "keywords": [
+      "label",
+      "for",
+      "id",
+      "explicit",
+      "hit area",
+      "screen reader"
+    ],
+    "text": "Explicit label linking connects a <label for=\"userEmail\"> to a control with the matching id (<input type=\"email\" id=\"userEmail\">). It makes the clickable area larger and gives the control a meaning that screen readers can announce. Every form control should have a label with matching for and id."
+  },
+  {
+    "id": "forms-html5-1",
+    "lecture": "Lecture 3: Inclusive Form Architecture",
+    "topics": [
+      "forms-validation"
+    ],
+    "keywords": [
+      "required",
+      "placeholder",
+      "min",
+      "max",
+      "pattern",
+      "type email",
+      "built-in validation"
+    ],
+    "text": "HTML5 has built-in validation attributes. required stops empty submissions. placeholder gives a passive formatting hint. min and max set numeric limits. pattern enforces a regular-expression format, for example for postcodes. Using type=\"email\" also checks the email format."
+  },
+  {
+    "id": "forms-prevent-1",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "forms-validation",
+      "dom-events"
+    ],
+    "keywords": [
+      "preventDefault",
+      "submit",
+      "page reload",
+      "form",
+      "validate",
+      "hijack"
+    ],
+    "text": "By default a browser packages the form data and reloads the page to send it to the server when the form is submitted. Calling event.preventDefault() in the submit handler stops this native behaviour. JavaScript can then capture, inspect and validate the data locally before anything is sent."
+  },
+  {
+    "id": "forms-values-1",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "forms-validation",
+      "dom-events"
+    ],
+    "keywords": [
+      "value",
+      "trim",
+      "checked",
+      "checkbox",
+      "radio",
+      "input value"
+    ],
+    "text": "To read form data, text and email inputs return a string through .value, and .trim() removes accidental whitespace. Checkboxes and radio buttons are boolean controls: read them with .checked, which gives true or false."
+  },
+  {
+    "id": "forms-client-vs-server-1",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "forms-validation",
+      "api-keys-security"
+    ],
+    "keywords": [
+      "client-side validation",
+      "server",
+      "security",
+      "ux",
+      "bypass",
+      "javascript disabled"
+    ],
+    "text": "Client-side validation (vanilla JS) improves user experience: immediate feedback, formatting guidance and fewer unnecessary network requests. But it can be bypassed, for example if JavaScript is disabled in the browser. Backend validation protects data integrity and security (sanitising inputs, checking authentication, defending against SQL injection) and is the real security layer."
+  },
+  {
+    "id": "forms-events-1",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "forms-validation",
+      "dom-events"
+    ],
+    "keywords": [
+      "input event",
+      "blur",
+      "submit",
+      "real-time",
+      "keystroke",
+      "validation timing"
+    ],
+    "text": "Validation can run at three moments. The input event fires on every keystroke and suits instant feedback, such as a password strength meter. The blur event fires when the user leaves the field and suits checks like email format without interrupting typing. The submit event on the form is the final gatekeeper that checks all fields before sending data."
+  },
+  {
+    "id": "forms-lab-1",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "forms-validation",
+      "dom-events",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "isNaN",
+      "error message",
+      "success message",
+      "calculator",
+      "contact form"
+    ],
+    "text": "In the vanilla JS lab the form must prevent the default submission, extract values from text inputs, selects and textareas, use isNaN() checks so a calculator does not crash, and inject success or error messages into the DOM without reloading the page."
+  },
+  {
+    "id": "css-link-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "external",
+      "internal",
+      "inline",
+      "link",
+      "stylesheet",
+      "maintainability"
+    ],
+    "text": "There are three ways to add CSS. An external stylesheet linked with <link rel=\"stylesheet\"> is highly recommended for production and maintainability. Internal CSS in a <style> element suits quick prototypes or single pages. Inline style attributes should be avoided because they override the cascade and make code hard to maintain."
+  },
+  {
+    "id": "css-ruleset-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "selector",
+      "property",
+      "value",
+      "declaration",
+      "semicolon",
+      "rule set"
+    ],
+    "text": "A CSS rule set has a selector, then a declaration block in curly braces. Each declaration is a property (what you change) and a value (how you change it) ending with a semicolon. A missing semicolon is a common cause of broken styles for beginners."
+  },
+  {
+    "id": "css-specificity-1",
+    "lecture": "Week 2: Architecture of Modern Frontend",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "specificity",
+      "cascade",
+      "id",
+      "class",
+      "inline",
+      "conflict"
+    ],
+    "text": "When CSS rules conflict, the browser uses a specificity hierarchy to decide which one wins. Inline styles are the strongest, then ID selectors, then class selectors, then element selectors."
+  },
+  {
+    "id": "css-boxmodel-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "box model",
+      "content",
+      "padding",
+      "border",
+      "margin",
+      "box-sizing"
+    ],
+    "text": "Every element on the web is a rectangular box with four layers: content, padding (space inside), border and margin (space outside, pushing neighbours away)."
+  },
+  {
+    "id": "css-boxsizing-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "box-sizing",
+      "border-box",
+      "content-box",
+      "width",
+      "padding",
+      "layout breaks"
+    ],
+    "text": "By default (content-box) padding and border are added to the width. For example width 300px with padding 20px and border 5px becomes 350px and the layout breaks. box-sizing: border-box fixes the width at 300px and absorbs padding and border inside it."
+  },
+  {
+    "id": "css-margin-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "margin auto",
+      "center",
+      "border-radius",
+      "box-shadow",
+      "centering"
+    ],
+    "text": "margin: 0 auto sets top and bottom margin to 0 and left and right to auto, so the browser divides the free space equally and centres a block with a set width. border-radius rounds corners and box-shadow adds a soft shadow, which makes a card look like an interactive object resting on a surface."
+  },
+  {
+    "id": "css-colour-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "hex",
+      "rgb",
+      "rgba",
+      "colour",
+      "alpha",
+      "font-family"
+    ],
+    "text": "Colours can be written as Hex (#007BFF), RGB (rgb(0, 123, 255)) with values 0 to 255, or RGBA (rgba(0, 123, 255, 0.5)) where the alpha channel controls transparency. font-family can list fallback fonts in case the first one is not installed."
+  },
+  {
+    "id": "css-devtools-1",
+    "lecture": "Lecture 4: CSS Fundamentals and the Box Model",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "devtools",
+      "computed",
+      "inspect",
+      "box model",
+      "copilot"
+    ],
+    "text": "Browser DevTools show the box model with all its spaces in the Computed panel, so you can see exactly what the browser rendered. GitHub Copilot can explain why a .container is not centring and suggest modern CSS, but the developer is still the architect."
+  },
+  {
+    "id": "css-flex-grid-1",
+    "lecture": "Lecture 5: CSS Flexbox and Grid",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "flexbox",
+      "grid",
+      "1d",
+      "2d",
+      "navbar",
+      "dashboard",
+      "layout"
+    ],
+    "text": "Flexbox is one-dimensional (rows or columns) and works content-out, so items decide their own space. It is best for navbars, button groups and aligning items inside a card. CSS Grid is two-dimensional (rows and columns) and works layout-in, so the container defines the grid and items slot in. It is best for full page layouts, galleries and dashboards."
+  },
+  {
+    "id": "css-flex-props-1",
+    "lecture": "Lecture 5: CSS Flexbox and Grid",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "flex-direction",
+      "justify-content",
+      "align-items",
+      "flex-wrap",
+      "main axis",
+      "cross axis",
+      "space-between"
+    ],
+    "text": "Flexbox has a main axis and a cross axis. flex-direction (row by default, or column) sets the main axis. justify-content aligns items along the main axis (for example space-between), align-items aligns along the cross axis (for example center), and flex-wrap: wrap lets items wrap to the next line. display: flex activates it."
+  },
+  {
+    "id": "css-grid-1",
+    "lecture": "Lecture 5: CSS Flexbox and Grid",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "display grid",
+      "grid-template-columns",
+      "fr",
+      "gap",
+      "grid-column",
+      "1 / -1"
+    ],
+    "text": "display: grid creates a 2D layout. grid-template-columns defines column tracks, for example 250px 1fr 1fr. The fr unit measures leftover space, not pixels: with 200px 1fr 2fr the second column gets one share and the third two shares of the remaining space. gap sets spacing between cells. grid-column: 1 / -1 spans an element across all columns, because line 1 is the start and line -1 is the end."
+  },
+  {
+    "id": "css-responsive-1",
+    "lecture": "Lecture 5: CSS Flexbox and Grid",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "media query",
+      "min-width",
+      "mobile-first",
+      "breakpoint",
+      "768px",
+      "1024px",
+      "responsive"
+    ],
+    "text": "Media queries watch the viewport width and apply new rules when a threshold is crossed. Typical breakpoints are 768px for tablets and 1024px for desktops. Mobile-first is the PED 379 standard: default styles are for mobile and min-width queries expand the layout into complex grids. Desktop-first with max-width is the old way and makes mobile browsers download heavy styles only to overwrite them. In the course grading, PixelPerfect design is worth 5 points and responsive design 2 points."
+  },
+  {
+    "id": "css-pixelperfect-1",
+    "lecture": "Week 2: Architecture of Modern Frontend",
+    "topics": [
+      "css-box-model-flexbox-grid"
+    ],
+    "keywords": [
+      "pixelperfect",
+      "figma",
+      "prototype",
+      "canva",
+      "devtools",
+      "design"
+    ],
+    "text": "A professional frontend developer looks at a flat prototype and sees the nested semantic DOM containers behind it: header and nav with display flex, sections and articles for content, a form with JS event listeners, and a semantic footer. The PerfectPixel extension overlays a semi-transparent image of the prototype on the live page so CSS can be aligned exactly. The final coded app must match the prototype."
+  },
+  {
+    "id": "js-history-1",
+    "lecture": "Lecture 6: Introduction to JavaScript and DOM click events",
+    "topics": [
+      "javascript-basics"
+    ],
+    "keywords": [
+      "javascript",
+      "brendan eich",
+      "es5",
+      "es6",
+      "let",
+      "const",
+      "arrow function",
+      "history"
+    ],
+    "text": "JavaScript was created by Brendan Eich in 10 days at Netscape in 1995. ES5 (2009) brought standardisation and strict mode. ES6 (2015) brought let, const, arrow functions, template literals, classes, modules, promises and async/await. Babel transpiles modern ES6+ code into older ES5 so it runs on any browser."
+  },
+  {
+    "id": "js-anatomy-1",
+    "lecture": "Lecture 6: Introduction to JavaScript and DOM click events",
+    "topics": [
+      "javascript-basics",
+      "dom-events"
+    ],
+    "keywords": [
+      "html",
+      "css",
+      "javascript",
+      "skeleton",
+      "skin",
+      "behaviour",
+      "console.log"
+    ],
+    "text": "A webpage has three layers: HTML is the skeleton (structure), CSS the skin (presentation) and JavaScript the nerves (behaviour). Developers can test JavaScript with console.log, which prints to the developer console."
+  },
+  {
+    "id": "js-variables-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "javascript-basics"
+    ],
+    "keywords": [
+      "let",
+      "const",
+      "variable",
+      "memory",
+      "state",
+      "primitive types",
+      "count"
+    ],
+    "text": "Variables store state in memory. let declares a value that can change (let count = 0), const declares a value that cannot be reassigned (const incrementBtn = ...). Primitive types include numbers, strings and booleans."
+  },
+  {
+    "id": "js-functions-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "javascript-basics"
+    ],
+    "keywords": [
+      "function",
+      "parameters",
+      "return",
+      "input",
+      "output",
+      "calculateResult"
+    ],
+    "text": "A function takes input (parameters), runs a block of logic and gives output with return. For example function calculateResult(num1, num2, operation) can compute a result and return it. Functions are the engine of the app."
+  },
+  {
+    "id": "js-branching-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "javascript-basics"
+    ],
+    "keywords": [
+      "if",
+      "else",
+      "switch",
+      "case",
+      "break",
+      "isNaN",
+      "condition"
+    ],
+    "text": "if / else evaluates complex or boolean conditions and is good for validating inputs, checking missing data or handling divide by zero. switch compares one expression against exact cases (case 'add', case 'divide') and each case ends with break. isNaN() checks whether a value is not a number."
+  },
+  {
+    "id": "js-loops-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "javascript-basics"
+    ],
+    "keywords": [
+      "for",
+      "while",
+      "loop",
+      "iteration",
+      "repetition"
+    ],
+    "text": "A for loop is used when the number of iterations is known (for (let i = 0; i < 5; i++)). A while loop runs until a dynamic condition changes (while (count > 0))."
+  },
+  {
+    "id": "js-rubric-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "javascript-basics",
+      "dom-events"
+    ],
+    "keywords": [
+      "rubric",
+      "functional interactivity",
+      "clean code",
+      "dynamic features",
+      "10 points"
+    ],
+    "text": "The JavaScript part of the final project is worth 10 points: functional interactivity (4 points, capturing inputs and processing forms with event listeners and DOM manipulation), clean and readable code (3 points) and dynamic features (3 points, such as a quiz, interactive element or calculator using branching, loops and functions)."
+  },
+  {
+    "id": "js-promise-es6-1",
+    "lecture": "Week 2: Architecture of Modern Frontend",
+    "topics": [
+      "javascript-basics",
+      "fetch-async-json"
+    ],
+    "keywords": [
+      "async",
+      "await",
+      "promise",
+      "es6",
+      "template literal",
+      "class"
+    ],
+    "text": "ES6 and later added const and let with block scoping, arrow functions, template literals (`Hello, ${name}!`), classes, modules, Promises and async/await. async/await makes asynchronous code such as fetching data from an API easier to write and read than older verbose syntax."
+  },
+  {
+    "id": "dom-tree-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "dom-events",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "dom",
+      "tree",
+      "document",
+      "node",
+      "html",
+      "browser map"
+    ],
+    "text": "The DOM (Document Object Model) is the browser's internal tree map of the page. JavaScript uses it to find, read and rewrite the page in real time. The tree starts at document, then <html>, then nested elements such as <div>, <h2>, <input> and <button>."
+  },
+  {
+    "id": "dom-select-1",
+    "lecture": "Lecture 6: Introduction to JavaScript and DOM click events",
+    "topics": [
+      "dom-events"
+    ],
+    "keywords": [
+      "getElementById",
+      "querySelector",
+      "select",
+      "target element"
+    ],
+    "text": "To work with an element you first select it. document.getElementById('incrementBtn') finds an element by its id, and document.querySelector() is an alternative that uses a CSS selector. The selected element is stored in a const so JavaScript can use it."
+  },
+  {
+    "id": "dom-modify-1",
+    "lecture": "Lectures 7-8: JS syntax and DOM",
+    "topics": [
+      "dom-events"
+    ],
+    "keywords": [
+      "innerText",
+      "createElement",
+      "appendChild",
+      "style",
+      "textContent",
+      "mutate"
+    ],
+    "text": "JavaScript can change the page: element.innerText = 5 updates text and element.style.color = 'green' changes style. To add new content, document.createElement('li') creates an element, innerText sets its text and taskList.appendChild(li) attaches it to the list. A typo such as appendChild written with the wrong capitalisation throws an error."
+  },
+  {
+    "id": "dom-events-1",
+    "lecture": "Lecture 6: Introduction to JavaScript and DOM click events",
+    "topics": [
+      "dom-events"
+    ],
+    "keywords": [
+      "addEventListener",
+      "click",
+      "event",
+      "trigger",
+      "response",
+      "listener"
+    ],
+    "text": "An event listener has four parts: the target (who is listening), the trigger (what it waits for, such as 'click'), the action (addEventListener) and the response (the function that runs). Example: incrementBtn.addEventListener('click', function() { count++; counterDisplay.innerText = count; }). The listener detects the click, the state updates and then the DOM updates."
+  },
+  {
+    "id": "dom-feedback-1",
+    "lecture": "Lecture 6: Introduction to JavaScript and DOM click events",
+    "topics": [
+      "dom-events",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "if",
+      "style.color",
+      "feedback",
+      "counter",
+      "state"
+    ],
+    "text": "A counter app keeps its state in a variable (let count = 0). Event listeners change the variable and update the display. Conditions such as if (count > 0) can give visual feedback, for example green for positive, red for negative and neutral for zero."
+  },
+  {
+    "id": "dom-react-1",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "dom-events",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "react",
+      "virtual dom",
+      "component",
+      "usestate",
+      "declarative",
+      "imperative",
+      "spa"
+    ],
+    "text": "Manual DOM manipulation (imperative: how to do it) becomes hard to scale because many things must stay in sync. React is declarative (what to show). It uses reusable components, a Virtual DOM that compares the old and new trees (diffing) and updates only what changed (reconciliation), and the useState hook for state. Using JSX, class becomes className and for becomes htmlFor. A single page application loads one HTML shell and then exchanges only JSON data."
+  },
+  {
+    "id": "fetch-async-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "fetch-async-json"
+    ],
+    "keywords": [
+      "async",
+      "fetch",
+      "promise",
+      "non-blocking",
+      "ui",
+      "network"
+    ],
+    "text": "API calls must never freeze the user interface while waiting for the network. fetch() starts an asynchronous operation and immediately returns a promise, so the page stays responsive while the response arrives."
+  },
+  {
+    "id": "fetch-get-post-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "fetch-async-json",
+      "api-keys-security"
+    ],
+    "keywords": [
+      "GET",
+      "POST",
+      "url",
+      "payload",
+      "request body"
+    ],
+    "text": "GET puts data in the URL, which is visible in browser history and server logs and limited by URL length. It is used to retrieve data such as a weather forecast. POST sends data in the request body with a large capacity and is used for creating users or secure authentication."
+  },
+  {
+    "id": "fetch-options-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "fetch-async-json",
+      "api-keys-security"
+    ],
+    "keywords": [
+      "method",
+      "headers",
+      "Content-Type",
+      "application/json",
+      "body",
+      "JSON.stringify",
+      "Authorization",
+      "Bearer"
+    ],
+    "text": "A fetch request needs the endpoint (where the data goes) and request options: method (for example 'POST'), headers and body. The Content-Type header ('application/json') tells the server how to parse the data, and Authorization headers (for example Bearer plus the API key) prove who is calling. The body is data turned into a JSON string with JSON.stringify(data)."
+  },
+  {
+    "id": "fetch-serialize-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "fetch-async-json"
+    ],
+    "keywords": [
+      "serialization",
+      "JSON.stringify",
+      "JSON.parse",
+      "text",
+      "response.json"
+    ],
+    "text": "HTTP can only transmit text. Serialization converts a JavaScript object into a JSON string for transport (JSON.stringify), and the received JSON is parsed back into an object (response.json() or JSON.parse)."
+  },
+  {
+    "id": "fetch-errors-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "fetch-async-json"
+    ],
+    "keywords": [
+      "response.ok",
+      "try",
+      "catch",
+      "error handling",
+      "await",
+      "network error",
+      "status"
+    ],
+    "text": "A hardened fetch request uses async/await inside try/catch. It checks response.ok and throws an error such as 'Network response was not ok' when the status is not successful, then reads the data with await response.json() and logs or shows errors in catch. A vulnerable version has no error handling. GitHub Copilot Chat can audit a fetch request for missing error handling."
+  },
+  {
+    "id": "fetch-mock-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "fetch-async-json",
+      "api-keys-security"
+    ],
+    "keywords": [
+      "mock",
+      "json server",
+      "testing",
+      "quota",
+      "weather app"
+    ],
+    "text": "A mock server such as JSON Server lets developers test POST requests locally without using up live API quotas or touching production data. The hands-on task builds a secure weather app with asynchronous fetch requests, a protected API key, serialized payloads for a mock save feature and a Copilot Chat debugging log."
+  },
+  {
+    "id": "sec-zero-commit-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "api-keys-security"
+    ],
+    "keywords": [
+      "api key",
+      "github",
+      "commit",
+      "hardcode",
+      "secret",
+      "public repository",
+      "zero commits"
+    ],
+    "text": "The golden rule is zero repo-commits of secrets. An API key acts like a production password. If a developer hardcodes a key (const apiKey = '12345') and pushes it to a public GitHub repository, automated bots can detect it within seconds and use it, which causes unauthorised charges, account termination and data compromise."
+  },
+  {
+    "id": "sec-env-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "api-keys-security"
+    ],
+    "keywords": [
+      "environment variables",
+      "gitignore",
+      "config",
+      "secret management",
+      "separate configuration"
+    ],
+    "text": "Professional architecture keeps sensitive configuration separate from application logic. The API key is managed through local environment variables or a local file that is never committed, so the secure-weather-app task requires the zero commits rule to be strictly enforced."
+  },
+  {
+    "id": "sec-ai-1",
+    "lecture": "Lecture 12: Security measures in HTTP requests and API",
+    "topics": [
+      "api-keys-security",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "copilot",
+      "audit",
+      "edge case",
+      "defensive",
+      "documentation",
+      "jsdoc"
+    ],
+    "text": "Defensive engineering with AI means using Copilot Chat as a quality inspector: it can audit code for missing error handling, detect edge cases and generate documentation that defines expected inputs and possible failures. The student must still review and test every suggestion."
+  },
+  {
+    "id": "ai-ethics-1",
+    "lecture": "Week 1: Modern Web Architecture and AI",
+    "topics": [
+      "api-keys-security",
+      "javascript-basics"
+    ],
+    "keywords": [
+      "driver",
+      "navigator",
+      "copilot",
+      "academic integrity",
+      "ai",
+      "responsible"
+    ],
+    "text": "In PED 379 the student is the Driver and AI is the Navigator. The student defines the problem, designs the logic and decides what code is committed. Copilot may write boilerplate, explain error messages when asked and give hints. Using it to generate complete project solutions or to bypass the learning process is strictly prohibited and violates SDU academic integrity."
+  },
+  {
+    "id": "ai-ethics-2",
+    "lecture": "Lectures 9-10: JS forms and React",
+    "topics": [
+      "api-keys-security",
+      "javascript-basics",
+      "dom-events"
+    ],
+    "keywords": [
+      "socratic",
+      "prompt",
+      "hint",
+      "answer machine",
+      "copilot",
+      "protocol"
+    ],
+    "text": "Good AI prompts ask for hints or explanations, such as 'explain why my useState hook renders one step behind' or 'hint at which built-in DOM method I need without writing the code'. Bad prompts ask for the full solution, such as 'build me a To-Do list'. The student keeps problem-solving autonomy and never blindly copy-pastes unreviewed code."
+  }
+]

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <path d="M70 20 L95 20 L110 90 L85 90 Z" fill="#1F2A44"/>
+  <path d="M130 20 L105 20 L90 90 L115 90 Z" fill="#2E3D60"/>
+  <path d="M100 70 A55 55 0 1 1 100 180 A55 55 0 1 1 100 70 Z" fill="#C8A24A"/>
+  <path d="M100 85 A40 40 0 1 1 100 165 A40 40 0 1 1 100 85 Z" fill="#E2C677"/>
+  <path d="M100 97 L108 115 L128 117 L113 130 L117 150 L100 140 L83 150 L87 130 L72 117 L92 115 Z" fill="#FFFDF8"/>
+</svg>

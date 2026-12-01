@@ -1,0 +1,254 @@
+<!--
+  Student Names: Ulsana [Surname], [Member 2 full name], [Member 3 full name]
+  Student IDs: [ID 1], [ID 2], [ID 3]
+  Course: PED 379 — Web Programming
+  Section: [Section number]
+  Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mistake Museum — Exam Hall &amp; Exhibits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&amp;family=DM+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Mistake Museum home">
+      <img src="assets/images/logo.svg" width="40" height="40" alt="Mistake Museum logo: a museum building with three columns">
+      <span class="brand-name">Mistake Museum</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#exam">Exam Hall</a></li>
+        <li><a href="#curator">Curator's Desk</a></li>
+        <li><a href="#exhibit">Exhibit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page page-home" id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI STUDY AGENT</p>
+          <h1 id="home-title">Practise your defense.<br>Turn mistakes into exhibits.</h1>
+          <p class="lead-dark">Get graded by the Examiner. Learn from your mistakes with the Curator.</p>
+          <p class="lead">Made for the PED 379 oral defense: practise out loud, see your weak spots and remember the fix.</p>
+          <p class="btn-row">
+            <a class="btn btn-primary" href="#exam">Start mock exam</a>
+            <a class="btn btn-secondary" href="#curator">Donate a mistake</a>
+          </p>
+        </div>
+        <img src="assets/images/hero-museum.svg" width="495" height="310" alt="Illustration of a museum building with a framed exclamation mark, the symbol of a mistake on display">
+      </div>
+
+      <section aria-labelledby="steps-heading">
+        <h2 class="visually-hidden" id="steps-heading">How to use it</h2>
+        <ol class="steps">
+          <li class="step-card card">
+            <img src="assets/images/topics.svg" width="82" height="82" alt="Two open books, the course topics">
+            <div>
+              <h3>1&nbsp;&nbsp;Choose a topic</h3>
+              <p>HTML, CSS, JavaScript, DOM, forms or fetch.</p>
+            </div>
+          </li>
+          <li class="step-card card">
+            <img src="assets/images/examiner.svg" width="82" height="82" alt="The Examiner character holding a question card">
+            <div>
+              <h3>2&nbsp;&nbsp;Answer and get a score</h3>
+              <p>Type your answer and get a score from 0 to 10.</p>
+            </div>
+          </li>
+          <li class="step-card card">
+            <img src="assets/images/curator.svg" width="82" height="82" alt="Golden picture frame with a red cross and a green tick, an exhibit">
+            <div>
+              <h3>3&nbsp;&nbsp;Make an exhibit</h3>
+              <p>Get the reason, the fix and a memory trick.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <section class="page" id="exam" aria-labelledby="exam-title">
+      <p class="eyebrow">STEP 1</p>
+      <h1 id="exam-title">Exam Hall</h1>
+      <p class="lead">Pick a topic. The Examiner asks one oral question, like at the real defense.</p>
+
+      <div class="two-col exam-grid">
+        <!-- Without JS, action opens the next page. Member 2/3 will add preventDefault(), validation
+             and fetch() in app.js, then JS switches the page with location.hash. -->
+        <form id="topic-form" class="card" action="#exam" novalidate>
+          <h2>1. Choose a topic</h2>
+          <label for="exam-topic">Topic</label>
+          <select id="exam-topic" name="exam-topic" required aria-describedby="exam-topic-error">
+            <option value="">Select a topic</option>
+            <option value="semantic-html-accessibility">Semantic HTML &amp; accessibility</option>
+            <option value="css-box-model-flexbox-grid">CSS box model, Flexbox &amp; Grid</option>
+            <option value="javascript-basics">JavaScript basics</option>
+            <option value="dom-events">DOM &amp; events</option>
+            <option value="forms-validation">Forms &amp; validation</option>
+            <option value="fetch-async-json">fetch(), async/await &amp; JSON</option>
+            <option value="api-keys-security">API keys &amp; security</option>
+          </select>
+          <span id="exam-topic-error" class="error-message" aria-live="polite"></span>
+          <button class="btn btn-primary" type="submit">Ask me a question</button>
+          <p class="tip">Tip: answer in 2–4 sentences and give one small example.</p>
+        </form>
+
+        <div class="card question-card" aria-labelledby="question-heading">
+          <div class="examiner-row">
+            <h2 id="question-heading">Examiner's question</h2>
+            <img src="assets/images/examiner.svg" width="72" height="72" alt="Examiner avatar">
+          </div>
+          <p id="question-text">Choose a topic and press “Ask me a question”.</p>
+          <p id="exam-status" class="status" aria-live="polite" hidden></p>
+          <div class="error-state" hidden>
+            <span class="error-icon" aria-hidden="true">!</span>
+            <p>Could not reach the AI agent. Check your internet connection and try again.</p>
+            <img src="assets/images/plug.svg" width="128" height="128" alt="Unplugged cable, the AI agent could not be reached">
+            <div class="error-actions">
+              <button type="button" id="retry-btn" class="btn btn-primary">Retry</button>
+              <a class="btn btn-secondary" href="#home">Back to Home</a>
+            </div>
+          </div>
+
+          <!-- Without JS, action opens the next page. Member 2/3 will add preventDefault(), validation
+               and fetch() in app.js, then JS switches the page with location.hash. -->
+          <form id="answer-form" action="#verdict" novalidate>
+            <label for="exam-answer">Your answer</label>
+            <textarea id="exam-answer" name="exam-answer" required minlength="30" placeholder="Answer as if you were at the defense, at least 30 characters." aria-describedby="exam-answer-hint exam-answer-error"></textarea>
+            <span id="exam-answer-hint" class="hint">Minimum 30 characters.</span>
+            <span id="exam-answer-error" class="error-message" aria-live="polite"></span>
+            <button class="btn btn-primary" type="submit">Submit answer</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="verdict" aria-labelledby="verdict-title">
+      <p class="eyebrow">STEP 3</p>
+      <h1 id="verdict-title">The Examiner's verdict</h1>
+      <p class="lead">Here is your score and what to improve before the real defense.</p>
+      <div class="verdict-grid">
+        <article class="card score-card">
+          <div class="score-top-row">
+            <p class="score-label">Your score</p>
+            <img src="assets/images/medal.svg" width="90" height="90" alt="Gold medal for your score">
+          </div>
+          <p class="score"><span id="score-value">–</span>/10</p>
+          <p id="score-badge" class="badge" aria-live="polite"></p>
+        </article>
+        <article class="card review-card" aria-labelledby="review-heading">
+          <h2 id="review-heading">Review</h2>
+          <p id="verdict-review"></p>
+          <p id="verdict-tip"></p>
+          <p class="next-step">Next step: donate this answer to the museum, so you remember the fix.</p>
+          <p id="verdict-status" class="status" aria-live="polite" hidden></p>
+        </article>
+        <p class="btn-row verdict-actions">
+          <a class="btn btn-secondary" href="#exam">Try another question</a>
+          <a class="btn btn-primary" href="#curator">Donate this mistake</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="page" id="curator" aria-labelledby="curator-title">
+      <p class="eyebrow">STEP 4</p>
+      <h1 id="curator-title">Curator's Desk</h1>
+      <p class="lead">Paste a mistake. The Curator will turn it into an exhibit.</p>
+
+      <div class="two-col curator-grid">
+        <!-- Without JS, action opens the next page. Member 2/3 will add preventDefault(), validation
+             and fetch() in app.js, then JS switches the page with location.hash. -->
+        <form id="mistake-form" class="card" action="#exhibit" novalidate>
+          <h2>Donate a mistake</h2>
+          <label for="mistake-subject">Subject</label>
+          <select id="mistake-subject" name="mistake-subject" required aria-describedby="mistake-subject-error">
+            <option value="">Select a subject</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="API / fetch / JSON">API / fetch / JSON</option>
+            <option value="Other task">Other task</option>
+          </select>
+          <span id="mistake-subject-error" class="error-message" aria-live="polite"></span>
+
+          <label for="mistake-text">Your mistake</label>
+          <textarea id="mistake-text" name="mistake-text" required minlength="20" placeholder="Example: I wrote getElementByID and it did not work" aria-describedby="mistake-text-hint mistake-text-error"></textarea>
+          <span id="mistake-text-error" class="error-message" aria-live="polite"></span>
+          <p id="mistake-text-hint" class="hint">Minimum 20 characters. Do not paste passwords or API keys.</p>
+          <button class="btn btn-primary" type="submit">Create exhibit</button>
+          <p id="mistake-success" class="success-message" aria-live="polite" hidden></p>
+        </form>
+
+        <aside class="card info-card">
+          <div class="frame">
+            <h2 class="visually-hidden">What you get</h2>
+            <ul class="what-list">
+              <li>Title</li>
+              <li>Why it happens</li>
+              <li>How to fix it</li>
+              <li>Memory trick</li>
+            </ul>
+            <img src="assets/images/curator.svg" width="112" height="112" alt="Golden picture frame with a red cross and a green tick, labelled exhibit">
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="exhibit" aria-labelledby="exhibit-page-title">
+      <p class="eyebrow">YOUR EXHIBIT</p>
+      <h1 id="exhibit-page-title">Exhibit card</h1>
+      <p class="lead">Your mistake is now on display. Read it once more before the defense.</p>
+      <article class="exhibit-card" aria-labelledby="exhibit-title">
+        <div class="exhibit-heading">
+          <div>
+            <p class="exhibit-label">EXHIBIT NO. <span id="exhibit-number">000</span> · <span id="exhibit-subject"></span></p>
+            <h2 id="exhibit-title">Your exhibit will appear here</h2>
+          </div>
+          <img src="assets/images/medal.svg" width="90" height="90" alt="Gold medal, this mistake is now an exhibit">
+        </div>
+        <div class="exhibit-grid">
+          <section class="exhibit-part exhibit-why" aria-labelledby="exhibit-why-title">
+            <h3 id="exhibit-why-title">Why it happens</h3>
+            <p id="exhibit-why"></p>
+          </section>
+          <section class="exhibit-part exhibit-fix" aria-labelledby="exhibit-fix-title">
+            <h3 id="exhibit-fix-title">How to fix it</h3>
+            <p id="exhibit-fix"></p>
+          </section>
+          <section class="exhibit-part exhibit-trick" aria-labelledby="exhibit-trick-title">
+            <h3 id="exhibit-trick-title">Memory trick</h3>
+            <p id="exhibit-trick"></p>
+          </section>
+        </div>
+      </article>
+      <div class="exhibit-status-area">
+        <p id="exhibit-status" class="status" aria-live="polite" hidden></p>
+        <div class="empty-state card" hidden>
+          <img src="assets/images/empty-frame.svg" width="120" height="120" alt="Empty museum frame, no exhibits yet">
+          <p>No exhibits yet. Donate your first mistake.</p>
+          <a class="btn btn-primary" href="#curator">Donate a mistake</a>
+        </div>
+      </div>
+      <p class="btn-row exhibit-actions">
+        <a class="btn btn-secondary" href="#curator">Donate another mistake</a>
+        <a class="btn btn-primary" href="#exam">Back to Exam Hall</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Mistake Museum · PED 379 — Web Programming · Midterm 2 Project</p>
+  </footer>
+  <!-- config.js holds the API key, it is ignored by Git (.gitignore) -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

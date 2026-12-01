@@ -1,0 +1,7 @@
+# Secrets must never be committed
+config.js
+.DS_Store
+.env
+.env.*
+__MACOSX/
+node_modules/

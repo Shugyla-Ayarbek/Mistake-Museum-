@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <rect width="480" height="360" rx="24" fill="#EADFC8"/>
+  <circle cx="390" cy="70" r="34" fill="#C8A24A" opacity="0.5"/>
+  <path d="M70 140 L240 60 L410 140 Z" fill="#1F2A44"/>
+  <rect x="80" y="140" width="320" height="16" fill="#1F2A44"/>
+  <g fill="#FFFDF8" stroke="#1F2A44" stroke-width="3">
+    <rect x="100" y="160" width="28" height="120"/>
+    <rect x="166" y="160" width="28" height="120"/>
+    <rect x="286" y="160" width="28" height="120"/>
+    <rect x="352" y="160" width="28" height="120"/>
+  </g>
+  <rect x="210" y="180" width="60" height="100" rx="4" fill="#FFFDF8" stroke="#C8A24A" stroke-width="5"/>
+  <text x="240" y="244" font-family="Georgia, serif" font-size="46" font-weight="bold" fill="#B5483A" text-anchor="middle">!</text>
+  <rect x="60" y="280" width="360" height="18" rx="3" fill="#1F2A44"/>
+  <rect x="40" y="298" width="400" height="18" rx="3" fill="#C8A24A"/>
+  <text x="240" y="126" font-family="Georgia, serif" font-size="15" fill="#F6F1E7" text-anchor="middle">MISTAKE MUSEUM</text>
+</svg>
