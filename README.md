@@ -1,6 +1,6 @@
 <!--
-  Student Names: Ulsana [Surname], [Shugyla], [Member 3 full name]
-  Student IDs: [ID 1], [ID 2], [ID 3]
+  Student Names: Ulsana, Shugyla, Damir
+  Student IDs: [240116045], [240116075], [240116050]
   Course: PED 379 — Web Programming
   Section: [Section number]
   Assignment: Midterm 2 Project
