@@ -1,9 +1,9 @@
 <!--
-  Student Names: Ulsana, Shugyla, Damir
-  Student IDs: [240116045], [240116075], [240116050]
-  Course: PED 379 — Web Programming
-  Section: [Section number]
-  Assignment: Midterm 2 Project
+Student Names: Ulsana Yegemberdi, Shugyla Ayarbek, Damir Kanatuly
+Student IDs: 240116045, 240116075, 240116050
+Course: PED 379 — Web Programming
+Section: 3
+Assignment: Midterm 2 Project
 -->
 
 # Mistake Museum — Exam Hall & Exhibits
