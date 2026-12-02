@@ -47,7 +47,7 @@ Only the page whose id is in the address bar is shown (CSS `:target`); without a
 
 ## 4. Canva design and its connection to the interface
 
-- **Canva clickable prototype:** [PASTE THE CORRECT CANVA CLICKABLE-PROTOTYPE LINK HERE]
+-- **Canva clickable prototype:** https://canva.link/i9n6fqmsf83746j
 
 The site has five top-level page sections: Home, Exam Hall, Verdict, Curator's Desk and Exhibit.
 CSS displays the page selected by `:target`; the `[hidden]` rule hides elements marked `hidden`.
