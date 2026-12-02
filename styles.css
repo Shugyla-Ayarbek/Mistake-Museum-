@@ -1,11 +1,10 @@
 /*
-  Student Names: Ulsana [Surname], [Member 2 full name], [Member 3 full name]
-  Student IDs: [ID 1], [ID 2], [ID 3]
-  Course: PED 379 — Web Programming
-  Section: [Section number]
-  Assignment: Midterm 2 Project
+Student Names: Ulsana Yegemberdi, Shugyla Ayarbek, Damir Kanatuly
+Student IDs: 240116045, 240116075, 240116050
+Course: PED 379 — Web Programming
+Section: 3
+Assignment: Midterm 2 Project
 */
-
 :root {
   --u: 0.6px;
   --bg-1: #1E3A6E;
@@ -51,13 +50,18 @@
   display: none !important;
 }
 
+html,
+body {
+  min-height: 100%;
+  background: radial-gradient(circle at top left, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+  background-attachment: fixed;
+}
+
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   margin: 0;
-  background: radial-gradient(circle at top left, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-body);
   font-synthesis: none;
@@ -302,7 +306,7 @@ h1 {
 }
 
 #home .step-card {
-  height: calc(170 * var(--u));
+  min-height: calc(170 * var(--u));
   padding: calc(30 * var(--u));
   border-radius: calc(18 * var(--u));
   background: #F2B632;
@@ -360,6 +364,10 @@ h1 {
   align-items: start;
 }
 
+.verdict-grid {
+  grid-auto-rows: auto;
+}
+
 .curator-form > .card,
 .question-card {
   min-width: 0;
@@ -372,7 +380,7 @@ h1 {
 #topic-form {
   display: flex;
   flex-direction: column;
-  height: calc(570 * var(--u));
+  min-height: calc(570 * var(--u));
   padding: calc(38 * var(--u));
   border-radius: calc(18 * var(--u));
   background: #24365E;
@@ -432,7 +440,7 @@ h1 {
 .question-card {
   display: flex;
   flex-direction: column;
-  height: calc(566 * var(--u));
+  min-height: calc(566 * var(--u));
   padding: calc(43 * var(--u)) calc(40 * var(--u)) calc(38 * var(--u));
   border-radius: calc(18 * var(--u));
   background: #1B2A4A;
@@ -672,7 +680,7 @@ fieldset > .btn {
 
 .verdict-grid > .score-card,
 .verdict-grid > .review-card {
-  height: calc(470 * var(--u));
+  min-height: calc(470 * var(--u));
   border-radius: calc(18 * var(--u));
   background: #24365E;
 }
@@ -681,7 +689,7 @@ fieldset > .btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow: hidden;
+  overflow: visible;
   border-top: calc(12 * var(--u)) solid #1B2A4A;
   padding: calc(53 * var(--u)) calc(50 * var(--u)) 0;
   text-align: center;
@@ -916,7 +924,7 @@ fieldset > .btn {
 }
 
 #curator .curator-grid > .card {
-  height: calc(560 * var(--u));
+  min-height: calc(560 * var(--u));
 }
 
 #curator .lead {
@@ -929,7 +937,7 @@ fieldset > .btn {
 #mistake-form {
   display: flex;
   flex-direction: column;
-  height: calc(560 * var(--u));
+  min-height: calc(560 * var(--u));
   padding: calc(34 * var(--u)) calc(38 * var(--u));
   border-radius: calc(18 * var(--u));
   background: #24365E;
@@ -1021,7 +1029,7 @@ fieldset > .btn {
 }
 
 .info-card {
-  height: calc(560 * var(--u));
+  min-height: calc(560 * var(--u));
   padding: calc(45 * var(--u)) calc(50 * var(--u)) calc(70 * var(--u));
   border-radius: calc(18 * var(--u));
   background: var(--cream);
@@ -1034,7 +1042,7 @@ fieldset > .btn {
 .frame {
   display: flex;
   flex-direction: column;
-  height: calc(445 * var(--u));
+  min-height: calc(445 * var(--u));
   padding: calc(40 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(60 * var(--u));
   border: calc(10 * var(--u)) solid #1B2A4A;
   border-radius: calc(4 * var(--u));
@@ -1113,7 +1121,7 @@ fieldset > .btn {
 }
 
 .exhibit-part {
-  height: calc(230 * var(--u));
+  min-height: calc(230 * var(--u));
   padding: calc(30 * var(--u)) calc(28 * var(--u));
   border: 2px solid var(--line);
   border-radius: calc(12 * var(--u));
@@ -1161,7 +1169,7 @@ fieldset > .btn {
   row-gap: 0;
   min-height: calc(500 * var(--u));
   padding: calc(80 * var(--u)) calc(60 * var(--u)) calc(52 * var(--u));
-  border: calc(5 * var(--u)) solid #F2B632;
+  border: calc(5 * var(--u)) dashed #F2B632;
   border-radius: calc(8 * var(--u));
   background: #24365E;
   text-align: center;
