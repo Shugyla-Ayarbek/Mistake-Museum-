@@ -1,11 +1,10 @@
 <!--
-Student Names: Ulsana Yegemberdi, Shugyla Ayarbek, Damir Kanatuly
-Student IDs: 240116045, 240116075, 240116050
-Course: PED 379 — Web Programming
-Section: 3
-Assignment: Midterm 2 Project
+  Student Names: Ulsana [Surname], [Member 2 full name], [Member 3 full name]
+  Student IDs: [ID 1], [ID 2], [ID 3]
+  Course: PED 379 — Web Programming
+  Section: [Section number]
+  Assignment: Midterm 2 Project
 -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,21 +12,22 @@ Assignment: Midterm 2 Project
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mistake Museum — Exam Hall &amp; Exhibits</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&amp;family=DM+Sans:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Mistake Museum home">
-      <img src="assets/images/logo.svg" width="40" height="40" alt="Mistake Museum logo: a museum building with three columns">
+      <img src="assets/images/logo.png" width="42" height="42" alt="Mistake Museum logo, a yellow exclamation mark">
       <span class="brand-name">Mistake Museum</span>
     </a>
     <nav aria-label="Main navigation">
       <ul class="nav-list">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#exam">Exam Hall</a></li>
-        <li><a href="#curator">Curator's Desk</a></li>
-        <li><a href="#exhibit">Exhibit</a></li>
+        <li><a class="nav-home" href="#home">Home</a></li>
+        <li><a class="nav-exam" href="#exam">Exam Hall</a></li>
+        <li><a class="nav-curator" href="#curator">Curator's Desk</a></li>
+        <li><a class="nav-exhibit" href="#exhibit">Exhibit</a></li>
       </ul>
     </nav>
   </header>
@@ -39,36 +39,35 @@ Assignment: Midterm 2 Project
           <p class="eyebrow">AI STUDY AGENT</p>
           <h1 id="home-title">Practise your defense.<br>Turn mistakes into exhibits.</h1>
           <p class="lead-dark">Get graded by the Examiner. Learn from your mistakes with the Curator.</p>
-          <p class="lead">Made for the PED 379 oral defense: practise out loud, see your weak spots and remember the fix.</p>
           <p class="btn-row">
             <a class="btn btn-primary" href="#exam">Start mock exam</a>
             <a class="btn btn-secondary" href="#curator">Donate a mistake</a>
           </p>
         </div>
-        <img src="assets/images/hero-museum.svg" width="495" height="310" alt="Illustration of a museum building with a framed exclamation mark, the symbol of a mistake on display">
+        <img src="assets/images/hero.png" width="452" height="371" alt="Illustration of a museum guide showing two students the statues in a museum">
       </div>
 
       <section aria-labelledby="steps-heading">
         <h2 class="visually-hidden" id="steps-heading">How to use it</h2>
         <ol class="steps">
           <li class="step-card card">
-            <img src="assets/images/topics.svg" width="82" height="82" alt="Two open books, the course topics">
+            <img src="assets/images/topics.png" width="82" height="82" alt="Open book with a bookmark, the course topics">
             <div>
-              <h3>1&nbsp;&nbsp;Choose a topic</h3>
+              <h3>1. Choose a topic</h3>
               <p>HTML, CSS, JavaScript, DOM, forms or fetch.</p>
             </div>
           </li>
           <li class="step-card card">
-            <img src="assets/images/examiner.svg" width="82" height="82" alt="The Examiner character holding a question card">
+            <img src="assets/images/examiner.png" width="82" height="82" alt="Student with a pencil and a notebook, answering the Examiner">
             <div>
-              <h3>2&nbsp;&nbsp;Answer and get a score</h3>
+              <h3>2. Answer and get a score</h3>
               <p>Type your answer and get a score from 0 to 10.</p>
             </div>
           </li>
           <li class="step-card card">
-            <img src="assets/images/curator.svg" width="82" height="82" alt="Golden picture frame with a red cross and a green tick, an exhibit">
+            <img src="assets/images/curator.png" width="82" height="82" alt="Road sign with the words wrong and right">
             <div>
-              <h3>3&nbsp;&nbsp;Make an exhibit</h3>
+              <h3>3. Make an exhibit</h3>
               <p>Get the reason, the fix and a memory trick.</p>
             </div>
           </li>
@@ -105,14 +104,14 @@ Assignment: Midterm 2 Project
         <div class="card question-card" aria-labelledby="question-heading">
           <div class="examiner-row">
             <h2 id="question-heading">Examiner's question</h2>
-            <img src="assets/images/examiner.svg" width="72" height="72" alt="Examiner avatar">
+            <img src="assets/images/examiner.png" width="72" height="72" alt="Examiner avatar, a teacher with a pencil">
           </div>
           <p id="question-text">Choose a topic and press “Ask me a question”.</p>
           <p id="exam-status" class="status" aria-live="polite" hidden></p>
           <div class="error-state" hidden>
-            <span class="error-icon" aria-hidden="true">!</span>
+            <img src="assets/images/symbol.png" width="75" height="75" alt="Red exclamation mark, an error">
             <p>Could not reach the AI agent. Check your internet connection and try again.</p>
-            <img src="assets/images/plug.svg" width="128" height="128" alt="Unplugged cable, the AI agent could not be reached">
+            <img src="assets/images/plugs.png" width="110" height="110" alt="Wi-Fi signal with a warning mark, no internet connection">
             <div class="error-actions">
               <button type="button" id="retry-btn" class="btn btn-primary">Retry</button>
               <a class="btn btn-secondary" href="#home">Back to Home</a>
@@ -140,7 +139,7 @@ Assignment: Midterm 2 Project
         <article class="card score-card">
           <div class="score-top-row">
             <p class="score-label">Your score</p>
-            <img src="assets/images/medal.svg" width="90" height="90" alt="Gold medal for your score">
+            <img src="assets/images/medal.svg" width="90" height="90" alt="Medal for your score">
           </div>
           <p class="score"><span id="score-value">–</span>/10</p>
           <p id="score-badge" class="badge" aria-live="polite"></p>
@@ -197,7 +196,7 @@ Assignment: Midterm 2 Project
               <li>How to fix it</li>
               <li>Memory trick</li>
             </ul>
-            <img src="assets/images/curator.svg" width="112" height="112" alt="Golden picture frame with a red cross and a green tick, labelled exhibit">
+            <img src="assets/images/curator.png" width="112" height="112" alt="Road sign with the words wrong and right">
           </div>
         </aside>
       </div>
@@ -233,8 +232,11 @@ Assignment: Midterm 2 Project
       <div class="exhibit-status-area">
         <p id="exhibit-status" class="status" aria-live="polite" hidden></p>
         <div class="empty-state card" hidden>
-          <img src="assets/images/empty-frame.svg" width="120" height="120" alt="Empty museum frame, no exhibits yet">
-          <p>No exhibits yet. Donate your first mistake.</p>
+          <img src="assets/images/empty-frame.svg" width="120" height="96" alt="Empty picture frame, no exhibits yet">
+          <div class="empty-panel">
+            <h2>No exhibit yet</h2>
+            <p>Donate your first mistake to open the museum.</p>
+          </div>
           <a class="btn btn-primary" href="#curator">Donate a mistake</a>
         </div>
       </div>
