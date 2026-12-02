@@ -47,7 +47,7 @@ Only the page whose id is in the address bar is shown (CSS `:target`); without a
 
 ## 4. Canva design and its connection to the interface
 
--- **Canva clickable prototype:** https://canva.link/i9n6fqmsf83746j
+- **Canva clickable prototype:** https://canva.link/i9n6fqmsf83746j
 
 The site has five top-level page sections: Home, Exam Hall, Verdict, Curator's Desk and Exhibit.
 CSS displays the page selected by `:target`; the `[hidden]` rule hides elements marked `hidden`.
@@ -175,7 +175,7 @@ My role was the AI API, `fetch()` / async-await, the four page states, the lectu
   version of `callAgent()`, `describeError()`, `askExaminer()`, `gradeAnswer()`, `createExhibit()`, the lecture
   functions (`loadLectures()`, `findLectureChunks()`, `formatLectureContext()`) and the text of README sections 7 and 8.
   I reviewed every change before pressing Keep.
-- **Integrating the new design (Claude + GitHub Copilot):** after Member 1 updated the design to match the Canva prototype, I used Claude to compare the prototype with the site and to write step-by-step prompts for Copilot. With Copilot I made these changes in `app.js`: the topic dropdown is locked while a question is active (`lockTopic()`), the "YOUR EXHIBIT" label is hidden on the empty Exhibit page, a duplicated empty-state text was fixed, and the Examiner's prompt now speaks to the student with "you" in a kind tone. I reviewed every change with `git diff` before committing.
+- **Integrating the new design (Claude + GitHub Copilot):** after Member 1 updated the design to match the Canva prototype, I used Claude to compare the prototype with the site and to write step-by-step prompts for Copilot. With Copilot I made these changes in `app.js`: the topic dropdown is locked while a question is active (`lockTopic()`), the "YOUR EXHIBIT" label is hidden on the empty Exhibit page, a duplicated empty-state text was fixed, and the Examiner's prompt now speaks to the student with "you" in a kind tone. I reviewed every change with `git diff` before committing. I also tested the full flow in the browser with a real API key (the Examiner, the Curator and the error states).
 - **My own work:**
   - I created my Gemini API key and kept it only in `config.js`, which is listed in `.gitignore`.
     I created `config.example.js` and checked with `git status` that `config.js` is never committed.
