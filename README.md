@@ -47,48 +47,25 @@ Only the page whose id is in the address bar is shown (CSS `:target`); without a
 
 ## 4. Canva design and its connection to the interface
 
-- **Canva design (desktop):** https://canva.link/49h9q43yhvycm51
+- **Canva clickable prototype:** [PASTE THE CORRECT CANVA CLICKABLE-PROTOTYPE LINK HERE]
 
-The Canva prototype has 14 screens. They follow this order:
+The site has five top-level page sections: Home, Exam Hall, Verdict, Curator's Desk and Exhibit.
+CSS displays the page selected by `:target`; the `[hidden]` rule hides elements marked `hidden`.
 
-1. Home introduces the app.
-2. Exam Hall lets the student choose a topic.
-3. Topic error shows a missing or invalid topic.
-4. Loading question shows the question being requested.
-5. Question ready shows the Examiner's question.
-6. Answer error shows a problem with the student's answer.
-7. Loading grade shows the answer being graded.
-8. Verdict shows the score, review and tip.
-9. Curator's Desk lets the student enter a mistake.
-10. Curator errors show problems with the subject or mistake text.
-11. Success + loading confirms the mistake and starts exhibit creation.
-12. Exhibit card shows the completed exhibit.
-13. Exhibit empty state invites the student to donate a first mistake.
-14. Error state shows a connection problem and Retry button.
-
-The interface uses one HTML section for each page. Error, loading, success and empty states are
-elements inside those sections for the JavaScript to show or hide.
-
-How the design was translated into code:
+How the design is translated into code:
 
 | In Canva | In the code |
 |---|---|
-| Colour palette | CSS `:root` variables in `styles.css` |
-| Navy top bar | Header arranged with Flexbox |
-| 3 step cards | `.steps` uses Grid with `repeat(3, 1fr)` |
-| Two-column forms | `.two-col` uses Grid with `1fr 1.3fr` |
-| Dropdown arrow | Native select arrow, with extra right padding for the text |
-| Gold frame around an exhibit | `.exhibit-card` has a `10px solid var(--gold)` border |
-| Red, green and loading boxes | `.error-message`, `.success-message` and `.status-*` classes |
+| Images | `logo.png` in the header; `hero.png` on Home; `topics.png`, `examiner.png` and `curator.png` in Home's steps; `examiner.png`, `symbol.png` and `plugs.png` in the Exam Hall; `curator.png` in the Curator's Desk; `medal.svg` on Verdict and Exhibit; `empty-frame.svg` in the empty Exhibit state |
+| Fonts | `--font-heading` and `--font-body` in `styles.css` both use Yeseva One; `body` uses the body font variable |
+| Colors and page background | `:root` sets navy `#1B2A4A`, card `#24365E`, gold `#F2B632`, cream `#F5F1E8` and text `#E3E9F5`; the page background gradient uses `#1E3A6E`, `#3B5BA9` and `#8FB3E8` |
+| Design sizing | CSS variable `--u` scales Canva pixel values through `calc(N * var(--u))`; at desktop it is `calc(100vw / 1920)`. Content cards use `min-height` so long AI answers can grow without overflowing a fixed height |
+| Layout | The header uses Flexbox; `.steps`, `.two-col` and `.verdict-grid` use CSS Grid |
+| Responsive design | Media queries at 768px and 1024px adjust layouts for wider screens |
 
-**Responsive design (mobile-first):** base styles are for phones. Media queries
-`@media (min-width: 768px)` (tablet) and `@media (min-width: 1024px)` (desktop) add columns.
-On a phone, the navigation wraps under the logo and content is arranged in one column.
-
-**Accessibility:** semantic tags (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`),
-every form control has a `<label for>` that matches its `id`, `<fieldset>` + `<legend>` group the forms,
-error messages use `aria-live="polite"` and `aria-describedby`, every meaningful image has a descriptive `alt`,
-and buttons/links have visible `:focus-visible` outlines.
+**Accessibility:** the HTML uses semantic page elements, form controls have matching labels, meaningful
+images have descriptive `alt` text, and status/error messages use ARIA attributes. Forms do not use
+`<fieldset>` or `<legend>`.
 
 ## 5. Project structure
 
@@ -98,25 +75,33 @@ project-root/
 ├── styles.css
 ├── app.js
 ├── README.md
+├── AGENTS.md
+├── config.example.js
+├── .gitignore
+├── data/
+│   └── lectures.json
 └── assets/
     └── images/
-        ├── logo.svg
-        ├── hero-museum.svg
-        ├── examiner.svg
-        ├── curator.svg
-        ├── topics.svg
+        ├── logo.png
+        ├── hero.png
+        ├── examiner.png
+        ├── curator.png
+        ├── topics.png
+        ├── symbol.png
+        ├── plugs.png
         ├── medal.svg
-        ├── plug.svg
         └── empty-frame.svg
 ```
+
+config.js (the local file with the real API key) is not in the repository because it is listed in .gitignore.
 
 ## 6. Group members and roles
 
 | Member | Role | Main files |
 |---|---|---|
-| Ulsana [Surname] | Member 1 — Canva design, HTML structure, CSS, images, README concept & design sections | `index.html`, `styles.css`, `assets/images/` |
-| [Member 2] | Member 2 — form validation, AGENTS.md, testing | `app.js` (validation), `AGENTS.md` |
-| [Member 3] | Member 3 — AI API, fetch/async/await, states, GitHub, .gitignore | `app.js` (API), `.gitignore`, `README.md` (API part) |
+| Ulsana Yegemberdi | Member 1 — Canva design, HTML structure, CSS, images, README concept & design sections | `index.html`, `styles.css`, `assets/images/` |
+| Damir Kanatuly | Member 2 — form validation, AGENTS.md, testing | `app.js` (validation), `AGENTS.md` |
+| Shugyla Ayarbek | Member 3 — AI API, fetch/async/await, states, GitHub, .gitignore | `app.js` (API), `.gitignore`, `README.md` (API part) |
 
 ## 7. API information
 
@@ -139,6 +124,8 @@ The interface shows four request states:
 | Success | The question appears in the Exam Hall; the grade appears on the Verdict page; the exhibit appears on the Exhibit card |
 | Empty result | In the Exam Hall status area for an empty question or verdict; in the Curator's Desk status area for an empty exhibit |
 | Error | In the Exam Hall error panel for Examiner requests; in the Curator's Desk status area for exhibit requests |
+
+After the Examiner's question is received, the topic dropdown is locked until the verdict is shown, so the student cannot change the topic in the middle of a question.
 
 The API key is kept out of GitHub: the local `config.js` file is listed in `.gitignore`, and
 `config.example.js` is a safe template containing a placeholder instead of a real key. Never commit
@@ -183,12 +170,12 @@ My role was the AI API, `fetch()` / async-await, the four page states, the lectu
 
 - **Planning (Claude):** I used Claude to plan the order of the work and to write the prompts that I gave to GitHub Copilot.
   Claude also read the PED 379 lecture slides with OCR and prepared `data/lectures.json`: 53 short study notes
-  with topics and keywords, written in its own words from the slides. I checked [a number of] notes against the
-  slides. [Write here what you checked or corrected, if anything.]
+  with topics and keywords, written in its own words from the slides. I checked all 53 notes against the lecture slides one by one. They matched the slides, so I did not need to change them.
 - **Coding (GitHub Copilot):** I used Copilot Chat in Agent mode with my own step-by-step prompts. Copilot wrote the first
   version of `callAgent()`, `describeError()`, `askExaminer()`, `gradeAnswer()`, `createExhibit()`, the lecture
   functions (`loadLectures()`, `findLectureChunks()`, `formatLectureContext()`) and the text of README sections 7 and 8.
   I reviewed every change before pressing Keep.
+- **Integrating the new design (Claude + GitHub Copilot):** after Member 1 updated the design to match the Canva prototype, I used Claude to compare the prototype with the site and to write step-by-step prompts for Copilot. With Copilot I made these changes in `app.js`: the topic dropdown is locked while a question is active (`lockTopic()`), the "YOUR EXHIBIT" label is hidden on the empty Exhibit page, a duplicated empty-state text was fixed, and the Examiner's prompt now speaks to the student with "you" in a kind tone. I reviewed every change with `git diff` before committing.
 - **My own work:**
   - I created my Gemini API key and kept it only in `config.js`, which is listed in `.gitignore`.
     I created `config.example.js` and checked with `git status` that `config.js` is never committed.
